@@ -40,7 +40,12 @@ stdenv.mkDerivation (finalAttrs: {
     curl
   ];
 
-  cmakeFlags = [ "-DWITH_LTO=OFF" ];
+  cmakeFlags = [
+    "-DWITH_LTO=OFF"
+    "-DWITH_UPNP=OFF"
+    "-DWITH_GRPC=OFF"
+    "-DWITH_MERGE_MINING_DONATION=OFF"
+  ];
 
   installPhase = ''
     runHook preInstall
